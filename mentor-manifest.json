@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "sourceId": "verve.refrain",
+  "name": "The Refrain",
+  "classification": "creative-cultural",
+  "homepage": "https://vervenveda.com/the_refrain.github.io/",
+  "mentorSearchable": true,
+  "audiences": [
+    "higher-learning",
+    "adult",
+    "parent"
+  ],
+  "roles": [
+    "parent",
+    "educator"
+  ],
+  "inventoryAuthority": "source-owned-reference-doorways",
+  "resources": [
+    {
+      "id": "music-house",
+      "title": "The Refrain",
+      "url": "https://vervenveda.com/the_refrain.github.io/index.html",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "music",
+        "composition",
+        "practice"
+      ],
+      "tags": [
+        "music",
+        "composition",
+        "practice"
+      ],
+      "mentorEligible": true,
+      "requiresExplicitQuery": true,
+      "resourceType": "reference-doorway",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ]
+    },
+    {
+      "id": "staff",
+      "title": "The Staff",
+      "url": "https://vervenveda.com/the_refrain.github.io/apps/the-staff_index.html",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "music notation",
+        "composition"
+      ],
+      "tags": [
+        "music notation",
+        "composition"
+      ],
+      "mentorEligible": true,
+      "requiresExplicitQuery": true,
+      "resourceType": "reference-doorway",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ]
+    },
+    {
+      "id": "keyboard",
+      "title": "Harmony’s Haven",
+      "url": "https://vervenveda.com/the_refrain.github.io/apps/pro-keyboard_index.html",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "keyboard",
+        "scales",
+        "music practice"
+      ],
+      "tags": [
+        "keyboard",
+        "scales",
+        "music practice"
+      ],
+      "mentorEligible": true,
+      "requiresExplicitQuery": true,
+      "resourceType": "reference-doorway",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ]
+    },
+    {
+      "id": "little-composer",
+      "title": "Little Composer Studio",
+      "url": "https://vervenveda.com/the_refrain.github.io/apps/composer_studio_index.html",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "composition",
+        "music learning"
+      ],
+      "tags": [
+        "composition",
+        "music learning"
+      ],
+      "mentorEligible": true,
+      "requiresExplicitQuery": true,
+      "resourceType": "reference-doorway",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ]
+    },
+    {
+      "id": "music-hall",
+      "title": "ARSHIF Music Hall",
+      "url": "https://vervenveda.com/the_refrain.github.io/apps/ARSHIF_Music_Hall_Resources_Updated_index.html",
+      "description": "Source-owned educational or creative reference doorway; content, safety, rights and readiness require separate review.",
+      "classification": "creative-cultural",
+      "audiences": [
+        "higher-learning",
+        "adult",
+        "parent"
+      ],
+      "roles": [
+        "parent",
+        "educator"
+      ],
+      "domains": [
+        "music research",
+        "music theory"
+      ],
+      "tags": [
+        "music research",
+        "music theory"
+      ],
+      "mentorEligible": true,
+      "requiresExplicitQuery": true,
+      "resourceType": "reference-doorway",
+      "inventoryAuthority": "source-owned-reference-doorways",
+      "policyTags": [
+        "reference-only",
+        "no-training-approval"
+      ]
+    }
+  ],
+  "discoveryBoundary": {
+    "trainingApproved": false,
+    "automaticTranscriptCredit": false,
+    "scope": "Explicit-query parent/educator reference discovery only. Not content retrieval, private record access, training approval or certification.",
+    "sourceRevision": "dd955c507aa72c3cf0b26fbd716ad24f017aa4e0"
+  },
+  "updated": "2026-11-29"
+}
