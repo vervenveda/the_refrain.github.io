@@ -1,0 +1,25 @@
+name: Audio Editing Desk static regression
+
+on:
+  pull_request:
+    paths:
+      - 'apps/audio-editing-desk.html'
+      - 'assets/refrain-studio-highway.js'
+      - 'scripts/audit-audio-editing-desk.mjs'
+      - '.github/workflows/audio-editing-desk-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check audio editor invariants
+        run: node scripts/audit-audio-editing-desk.mjs
