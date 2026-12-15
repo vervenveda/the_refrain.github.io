@@ -145,9 +145,9 @@ function gapTarget(c,items){return Math.max(0,...items.filter(x=>x.id!==c.id&&la
 
 const $=id=>document.getElementById(id),sources=new Map(),sourceFiles=new Map();let clips=[],undo=[],redo=[],selected=null,cursor=0,selection=null,ctx=null,playing=null,epoch=0,raf=0,busy=false,serial=0,viewStart=0,mode="move",drag=null,ghost=null,settings=defaultMixer();const say=t=>$("status").textContent=t,uid=()=> "clip-"+(++serial)+"-"+Date.now(),clone=a=>a.map(c=>({...c})),round=x=>Math.round(x*1000)/1000;
 function stop(){epoch++;if(playing){const p=playing;playing=null;for(const n of p.nodes){try{n.stop()}catch{}try{n.disconnect()}catch{}}for(const n of p.buses.flatMap(b=>[b.gain,b.pan])){try{n.disconnect()}catch{}}try{p.master.disconnect()}catch{}}cancelAnimationFrame(raf)}
-function edit(next,msg){try{const clean=validate(next,sources);stop();undo.push(clone(clips));if(undo.length>100)undo.shift();redo=[];clips=clean;if(!clips.some(c=>c.id===selected))selected=clips[0]?.id||null;render();scheduleHighwaySave();say(msg)}catch(e){say(e.message)}}
+function edit(next,msg){if(projectSwitching)return;try{const clean=validate(next,sources);stop();undo.push(clone(clips));if(undo.length>100)undo.shift();redo=[];clips=clean;if(!clips.some(c=>c.id===selected))selected=clips[0]?.id||null;render();scheduleHighwaySave();say(msg)}catch(e){say(e.message)}}
 function current(){const c=clips.find(c=>c.id===selected);if(!c)throw Error("Select an audio clip first");return c}
-function command(fn){try{if(!busy)fn()}catch(e){say(e.message)}}
+function command(fn){try{if(!busy&&!projectSwitching)fn()}catch(e){say(e.message)}}
 function bounds(){const len=Math.max(1,duration(clips),ghost?ghost.at+ghost.end-ghost.start:0),span=$("zoom").value==="all"?len:Math.min(len,Number($("zoom").value));viewStart=Math.max(0,Math.min(viewStart,len-span));return {start:viewStart,span,end:viewStart+span}}
 
 function draw(){const canvas=$("wave"),w=canvas.width=Math.max(320,canvas.clientWidth),h=canvas.height=440,g=canvas.getContext("2d"),v=drag?.view||bounds(),plot=w-LABEL,x=t=>LABEL+(t-v.start)/v.span*plot;g.fillStyle="#292827";g.fillRect(0,0,w,h);g.font="16px system-ui";for(let l=0;l<LANE_COUNT;l++){const y=TOP+l*LANE_HEIGHT;g.fillStyle=l%2?"#343a36":"#3b423d";g.fillRect(LABEL,y,plot,LANE_HEIGHT-4);g.fillStyle="#f8f0df";g.fillText(settings[l].name.slice(0,10),8,y+24);if(!audible(settings[l],settings)){g.fillStyle="#d8b66b";g.fillText("Muted",8,y+43)};g.strokeStyle="#77766a";g.beginPath();g.moveTo(0,y+LANE_HEIGHT-2);g.lineTo(w,y+LANE_HEIGHT-2);g.stroke()}const step=v.span>120?30:v.span>30?10:v.span>10?2:1;for(let t=Math.ceil(v.start/step)*step;t<=v.end;t+=step){g.strokeStyle="#62665e";g.beginPath();g.moveTo(x(t),20);g.lineTo(x(t),h);g.stroke();g.fillStyle="#f8f0df";g.fillText(t.toFixed(0)+"s",x(t)+3,15)}
@@ -178,7 +178,7 @@ function renderOriginalLibrary(){
 }
 async function deleteOriginalTake(id){
  const src=sources.get(id),file=sourceFiles.get(id);
- if(busy||!src||!file)return;
+ if(busy||projectSwitching||!src||!file)return;
  const affected=clips.filter(c=>c.source===id).length;
  if(!confirm('Permanently remove "'+src.name+'" from this browser project and remove '+affected+
    ' linked timeline clip(s)? First download a separate copy of the original. This cannot be undone.'))return;
@@ -203,14 +203,14 @@ async function deleteOriginalTake(id){
  }catch(e){highwayDirty=true;highwayNote("Deletion cancelled: "+(e.message||"local save failed")+". Original recordings remain loaded.");say("Could not delete original. No recordings were removed.");}
  finally{busy=false;render();}
 }
-$("take").onchange=async()=>{const files=Array.from($("take").files);$("take").value="";if(!files.length||busy)return;stop();busy=true;render();try{for(const file of files){if(file.size===0||file.size>50*1024*1024)throw Error("Each recording must be between 1 byte and 50 MB");const hash=await fingerprint(file);if(sources.has(hash))continue;if(sources.size>=8)throw Error("Maximum eight original takes per session. Download and delete an unused original to free a slot.");const src=await decode(file);const first=!clips.length?{id:uid(),source:hash,at:0,start:0,end:src.duration,fadeIn:0,fadeOut:0}:null;const candidate=new Map(sources);candidate.set(hash,src);if(first)validate([first],candidate);sources.set(hash,src);sourceFiles.set(hash,file);if(first){clips=[first];selected=first.id}scheduleHighwaySave()}say("Original takes loaded. Select Add take to place an additional recording on the timeline.")}catch(e){say(e.message)}finally{busy=false;const select=$("source");select.replaceChildren();for(const [id,s] of sources){const o=document.createElement("option");o.value=id;o.textContent=s.name;select.append(o)}render()}};
+$("take").onchange=async()=>{const files=Array.from($("take").files);$("take").value="";if(!files.length||busy||projectSwitching)return;stop();busy=true;render();try{for(const file of files){if(file.size===0||file.size>50*1024*1024)throw Error("Each recording must be between 1 byte and 50 MB");const hash=await fingerprint(file);if(sources.has(hash))continue;if(sources.size>=8)throw Error("Maximum eight original takes per session. Download and delete an unused original to free a slot.");const src=await decode(file);const first=!clips.length?{id:uid(),source:hash,at:0,start:0,end:src.duration,fadeIn:0,fadeOut:0}:null;const candidate=new Map(sources);candidate.set(hash,src);if(first)validate([first],candidate);sources.set(hash,src);sourceFiles.set(hash,file);if(first){clips=[first];selected=first.id}scheduleHighwaySave()}say("Original takes loaded. Select Add take to place an additional recording on the timeline.")}catch(e){say(e.message)}finally{busy=false;const select=$("source");select.replaceChildren();for(const [id,s] of sources){const o=document.createElement("option");o.value=id;o.textContent=s.name;select.append(o)}render()}};
 $("addTake").onclick=()=>command(()=>{const source=$("source").value,s=sources.get(source);if(!s)throw Error("Load a recording first");const c={id:uid(),source,at:cursor,start:0,end:s.duration,fadeIn:0,fadeOut:0};edit([...clips,c],"Take added at playhead");if(clips.some(x=>x.id===c.id)){selected=c.id;render()}});
 
 /* Explicit lane-targeted import. Keep the original take intact and preserve undo history. */
-$("uploadToVoice").onclick=()=>{if(!busy)$("voiceTakeFile").click()};
+$("uploadToVoice").onclick=()=>{if(!busy&&!projectSwitching)$("voiceTakeFile").click()};
 $("voiceTakeFile").addEventListener("change",async()=>{
  const input=$("voiceTakeFile"),file=input.files?.[0];input.value="";
- if(!file||busy)return;
+ if(!file||busy||projectSwitching)return;
  busy=true;stop();render();
  let newSourceId=null;
  try{
@@ -366,7 +366,7 @@ async function initProjects(){
    catch(e){projectNote("Cannot open selected project: "+e.message+". Existing recordings have not been cleared.");return;}
   }
   projectNote("Current project: "+projectIndex.projects.find(p=>p.id===activeProjectId).name+". Keep external backups.");
- }catch(e){projectNote("Project index unavailable: "+(e.message||e)+". Your existing checkpoint has not been erased.");}
+ }catch(e){projectNote("Project index unavailable: "+(e.message||e)+". Opening original checkpoint without erasing data.");await recoverHighway(false);}
 }
 $("projectOpen").onclick=async()=>{try{await openNamedProject($("projectChoice").value);}catch(e){projectNote("Open cancelled: "+e.message);}};
 $("projectNew").onclick=async()=>{
