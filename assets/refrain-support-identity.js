@@ -25,8 +25,8 @@
 
   const statement = document.createElement("p");
   statement.id = "refrain-support-authenticity";
-  statement.textContent = "Jennifer Pearl's official personal Cash App for gifts is " + account +
-    ". I do not authorize other Cash App names or donation links for personal gifts. Treat any different name or payment link claiming to represent me as potentially fraudulent. Please verify the recipient before sending anything.";
+  statement.textContent = "My only authorized Cash App is " + account +
+    ". I have no other Cash App accounts or donation links. Any different name or payment link claiming to represent me should be considered fraudulent. Please verify the recipient before sending any funds.";
   link.before(statement);
 
   const access = document.createElement("p");
