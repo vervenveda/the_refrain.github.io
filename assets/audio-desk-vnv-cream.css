@@ -1,0 +1,178 @@
+/* AED-LIGHT01 — Verve N Veda-inspired light working studio.
+   Visual treatment only: preserve editing, original-take safety, IndexedDB,
+   waveform, exports, selectors, and canonical VNV dynamic chrome.
+   Source palette: gateway --paper-bright #fbf9f4; --ink #080b0f;
+   --ink-soft #30413d; --gold #b48b45. Creator-approved cream #FFFEFA.
+*/
+body[data-refrain-title="Audio Editing Desk"] {
+  --aed-ground:#fbf9f4;
+  --aed-cream:#FFFEFA;
+  --aed-charcoal:#252b2b;
+  --aed-ink:#080b0f;
+  --aed-soft:#30413d;
+  --aed-line:#b7ada0;
+  --aed-gold:#b48b45;
+  --aed-focus:#886523;
+  background:var(--aed-ground)!important;
+  color:var(--aed-ink)!important;
+  font:400 18px/1.6 Nunito,"Brandon Grotesque",system-ui,sans-serif;
+}
+/* Canonical shell: only its visual color on this page, never duplicate controls. */
+body[data-refrain-title="Audio Editing Desk"] .rf-core-crumb{
+  background:#f6f4ed!important;color:var(--aed-charcoal)!important;
+  border-bottom:1px solid var(--aed-line);
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-hero {
+  background:var(--aed-charcoal)!important;
+  color:#FFFEFA!important;
+  border:1px solid #535c59!important;
+  box-shadow:0 5px 18px rgba(8,11,15,.09);
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-hero .rf-core-eyebrow{
+  color:#e7d7b6!important;
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-hero :is(h1,p){
+  color:#FFFEFA!important;
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-actions a {
+  background:#FFFEFA!important;color:#252b2b!important;
+  border:1px solid #d6c7a9!important;border-radius:7px!important;
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-actions a:hover {
+  background:#e7d7b6!important;color:#080b0f!important;
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-features,
+body[data-refrain-title="Audio Editing Desk"] .rf-core-about{
+  background:var(--aed-cream)!important;
+  color:var(--aed-ink)!important;
+  border-color:var(--aed-line)!important;
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-features h2{
+  color:var(--aed-charcoal)!important;
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-grid button{
+  background:var(--aed-charcoal)!important;
+  color:#FFFEFA!important;
+  border-color:#535c59!important;
+}
+body[data-refrain-title="Audio Editing Desk"] .rf-core-dialog{
+  background:var(--aed-cream)!important;color:var(--aed-ink)!important;
+  border-color:var(--aed-line)!important;
+}
+body[data-refrain-title="Audio Editing Desk"] main{
+  color:var(--aed-ink);
+}
+/* A soft ivory field, crisp cream surfaces, stronger contrast throughout.
+   No changes to the accordion, tool grid or timeline layout calculations. */
+body[data-refrain-title="Audio Editing Desk"] main :is(section,details,.card,#deskProjects,.desk-original-accordion){
+  background:var(--aed-cream)!important;
+  background-image:none!important;
+  color:var(--aed-ink)!important;
+  border:1px solid var(--aed-line)!important;
+  border-radius:7px!important;
+  box-shadow:0 2px 9px rgba(20,29,27,.045);
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(.desk-original-content,.desk-voice-detail,.desk-toolgroup,.desk-insert,.desk-original-accordion .original-entry,#originalLibrary .original-entry){
+  background:var(--aed-cream)!important;
+  color:var(--aed-ink)!important;
+  border-color:var(--aed-line)!important;
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(h2,h3,h4,legend,summary,strong){
+  color:var(--aed-charcoal);
+  font-weight:400;
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(p,label,span,output,.status,.desk-tip,li,small){
+  color:var(--aed-ink);
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(.desk-original-accordion>summary,.desk-console-tools summary,details>summary){
+  background:var(--aed-charcoal)!important;
+  color:#FFFEFA!important;
+  border-color:#535c59!important;
+  border-radius:7px!important;
+}
+body[data-refrain-title="Audio Editing Desk"] main .desk-original-accordion>summary :is(span,strong){
+  color:#FFFEFA!important;
+}
+/* Existing control topology and min 16px labels are retained. */
+body[data-refrain-title="Audio Editing Desk"] main button,
+body[data-refrain-title="Audio Editing Desk"] main .desk-console-tools button{
+  background:var(--aed-charcoal)!important;
+  color:#FFFEFA!important;
+  border:1px solid #535c59!important;
+  border-radius:7px!important;
+  font:400 16px/1.4 Nunito,Arial,sans-serif!important;
+  min-height:44px;
+}
+body[data-refrain-title="Audio Editing Desk"] main button:hover:not(:disabled),
+body[data-refrain-title="Audio Editing Desk"] main .desk-console-tools button:hover:not(:disabled){
+  background:#3c4947!important;color:#FFFFFF!important;
+}
+body[data-refrain-title="Audio Editing Desk"] main button[aria-pressed="true"],
+body[data-refrain-title="Audio Editing Desk"] main button[aria-expanded="true"]{
+  background:#30413d!important;color:#FFFEFA!important;
+  border-color:var(--aed-gold)!important;
+  box-shadow:inset 0 0 0 1px var(--aed-gold);
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),select,textarea){
+  background:#FFFFFF!important;color:var(--aed-ink)!important;
+  border:1px solid #8f988f!important;border-radius:7px!important;
+  font:400 16px/1.4 Nunito,Arial,sans-serif!important;
+  min-height:44px;
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(input,textarea)::placeholder{
+  color:#4b5753!important;opacity:1;
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(input[type="range"],input[type="checkbox"],input[type="radio"]){
+  accent-color:#30413d;
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(button,input,select,textarea,summary,a):focus-visible{
+  outline:3px solid var(--aed-focus)!important;
+  outline-offset:3px!important;
+}
+/* Keep original download and permanent deletion controls visually distinct.
+   Their behavior, confirmation and enabled state remain unchanged. */
+body[data-refrain-title="Audio Editing Desk"] #originalLibrary .original-entry{
+  background:#FFFEFA!important;
+  border:1px solid var(--aed-line)!important;
+  box-shadow:0 2px 10px rgba(8,11,15,.045);
+}
+body[data-refrain-title="Audio Editing Desk"] #originalLibrary .original-entry :is(strong,p){
+  color:var(--aed-ink)!important;
+}
+body[data-refrain-title="Audio Editing Desk"] main .desk-tip{
+  color:#30413d!important;
+}
+/* Do not recolor the actual audio visualization by CSS: the working waveform
+   draws its own calibrated lane/selection colors and relies on pointer input. */
+body[data-refrain-title="Audio Editing Desk"] main .laneScroll{
+  background:#f5f3ed;
+  border:1px solid var(--aed-line);
+  border-radius:7px;
+}
+body[data-refrain-title="Audio Editing Desk"] main :is(#wave,canvas){
+  border:1px solid #4c5653;
+  border-radius:7px;
+}
+body[data-refrain-title="Audio Editing Desk"] main .strip{
+  background:#26302f;
+  color:#FFFEFA;
+  border:1px solid #596560;
+  border-radius:7px;
+}
+body[data-refrain-title="Audio Editing Desk"] main .strip :is(label,.muted,span,p){
+  color:#FFFEFA;
+}
+body[data-refrain-title="Audio Editing Desk"] main .strip input[type="text"]{
+  background:#FFFEFA!important;color:#080b0f!important;
+}
+body[data-refrain-title="Audio Editing Desk"] main .strip .meter{
+  background:#14201e;
+}
+body[data-refrain-title="Audio Editing Desk"] footer{
+  background:var(--aed-charcoal)!important;color:#FFFEFA!important;
+}
+/* The shared VNV header/toolbars retain their canonical scripts and styling.
+   No :has() or viewport-wide layout rewrites are required for this pass. */
+@media(prefers-reduced-motion:reduce){
+  body[data-refrain-title="Audio Editing Desk"] main :is(button,a){transition:none!important}
+}
