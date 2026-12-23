@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const editor=read("apps/audio-editing-desk.html");
+const vocal=read("apps/vocal-transcription.html");
+const keyboard=read("apps/pro-keyboard_index.html");
+
+assert.match(editor,/const EPS=\.0001,MAX=1800,MAX_IMPORT_BYTES=128\*1024\*1024/);
+assert.equal((editor.match(/file\.size===0\|\|file\.size>MAX_IMPORT_BYTES/g)||[]).length,2);
+assert.match(editor,/Take exceeds 30 minutes or is invalid/);
+assert.match(editor,/30 minutes \/ 128 MiB per take/);
+assert.match(editor,/c\.at\+c\.end-c\.start>MAX\+EPS/);
+assert.match(editor,/n>MAX\*rate/,"Keep bounded editor exports");
+assert.match(editor,/8 takes maximum/);
+assert.match(vocal,/Maximum length is 30 minutes/);
+assert.match(vocal,/f\.size>128\*1024\*1024/);
+assert.match(vocal,/\["start",0,1800,\.01\],\["duration",\.01,1800,\.01\]/);
+assert.match(vocal,/n\.start\+n\.duration>1800\.01/);
+assert.match(vocal,/result\.slice\(0,9000\)/);
+assert.match(vocal,/data\.notes\.length>9000/);
+assert.match(keyboard,/data\.notes\.length>9000/);
+assert.match(keyboard,/n\.start\+n\.duration>1800\.01/);
+assert.match(editor,/Download original/);
+assert.ok(!editor.includes("MAX=600;"),"Old editor limit must be gone");
+assert.ok(!vocal.includes("Maximum length is ten minutes"),"Old vocal limit must be gone");
+console.log("PASS Refrain 30-minute longform source and note validation; original backup controls intact");
