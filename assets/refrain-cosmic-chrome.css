@@ -1,0 +1,159 @@
+/* RF-CHROME03.1 — presentation only; all controls remain canonical VNV.
+   Source authorities: vervenveda index.html + shared assets,
+   header v2.2.0, Class Tools v1.6.4, ecosystem utility dock.
+   Scoped to the official Refrain landing; no duplicate UI, menus or translator.
+   Dynamically mounted shared styles use !important; use more specific selectors. */
+
+/* Header: restore three-column canonical layout: logo/title | embedded translator | hamburger.
+   Do not conceal the translator, substitute a separate language rail or flatten the menu. */
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate{
+  color:#f6f8ff!important;
+  background:rgba(5,18,43,.98)!important;
+  border-bottom:1px solid #5e99d1!important;
+  box-shadow:0 4px 20px rgba(0,0,0,.3)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-inner{
+  display:grid!important;
+  grid-template-columns:minmax(130px,1fr) minmax(0,max-content) minmax(44px,1fr)!important;
+  gap:10px!important;
+  align-items:center!important;
+  padding:5px 12px!important;
+  min-height:45px!important;
+  width:100%!important;
+  max-width:none!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-home{
+  grid-column:1!important;grid-row:1!important;
+  justify-self:start!important;color:#f6f8ff!important;
+  display:flex!important;align-items:center!important;min-width:0;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-copy{
+  display:grid!important;min-width:0!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-title{
+  color:#f6f8ff!important;font:400 16px/1.25 Cinzel,Georgia,serif!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-logo{
+  border:1px solid #6db9f5!important;background:#071831!important;
+  border-radius:7px!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-language{
+  display:flex;grid-column:2!important;grid-row:1!important;
+  justify-self:center!important;align-self:center!important;
+  min-width:0;max-width:100%;color:#f6f8ff!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-menu-button{
+  display:grid!important;grid-column:3!important;grid-row:1!important;
+  justify-self:end!important;align-self:center!important;
+  width:44px!important;height:44px!important;
+  border:1px solid #6db9f5!important;border-radius:7px!important;
+  background:#103463!important;color:#f6f8ff!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-lines,
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-lines::before,
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-lines::after{
+  background:#f6f8ff!important;
+}
+/* Canonical action shortcuts are not added here; retain any explicitly configured ones. */
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-actions a{
+  border:1px solid #559bd5!important;color:#f6f8ff!important;
+  background:#102f5b!important;font-size:16px!important;border-radius:7px!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-actions a:hover{
+  background:#1b4c84!important;color:#fff!important;
+}
+@media(max-width:1000px){
+  html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-inner{
+    grid-template-columns:minmax(44px,1fr) minmax(0,1.7fr) minmax(44px,1fr)!important;
+    gap:5px!important;padding-inline:8px!important;
+  }
+  html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-copy{
+    display:none!important;
+  }
+  html:root body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-language{
+    width:100%!important;justify-content:center!important;overflow:visible;
+  }
+}
+
+/* Floating branched hamburger: style the existing VNV menu itself, not a duplicate. */
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderMenu{
+  background:rgba(1,8,26,.75)!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderMenu .vnv-header-menu-panel{
+  background:#081b3b!important;color:#f6f8ff!important;
+  border-left:1px solid #66aae7!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderMenu .vnv-header-menu-top{
+  border-bottom:1px solid #557eac!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderMenu .vnv-header-menu-top strong{
+  color:#f6f8ff!important;font-size:16px!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderMenu .vnv-header-menu-close,
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderMenu .vnv-header-menu-list a{
+  background:#103260!important;color:#f6f8ff!important;
+  border:1px solid #5b9bda!important;border-radius:7px!important;
+  font-size:16px!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvHeaderMenu .vnv-header-menu-list a:hover{
+  background:#1c4d86!important;color:#fff!important;
+}
+
+/* Canonical lower-left page-tools and lower-right ecosystem dock retain their
+   existing functionality, positioning and 44px touch targets.
+   Styling is confined to shell backgrounds / button contrast. */
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsToolbar #vnvClassToolsToggle,
+html:root body[data-refrain-title="The Refrain"] #vnvEcosystemDockToggle{
+  background:#103260!important;
+  color:#f6f8ff!important;
+  border:1px solid #65aef0!important;
+  border-radius:7px!important;
+  box-shadow:0 2px 12px rgba(0,0,0,.3)!important;
+  font:400 16px/1.2 Nunito,Arial,sans-serif!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsToolbar #vnvClassToolsPanel,
+html:root body[data-refrain-title="The Refrain"] #vnvEcosystemUtilityDock{
+  background:rgba(6,23,50,.97)!important;color:#f6f8ff!important;
+  border:1px solid #65aef0!important;border-radius:7px!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.36)!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsPanel .vct-grid .vct-tool,
+html:root body[data-refrain-title="The Refrain"] #vnvEcosystemUtilityDock > :is(a,button),
+html:root body[data-refrain-title="The Refrain"] #vnvEcosystemUtilityDock > [data-vnv-tool]{
+  background:#103260!important;
+  color:#f6f8ff!important;
+  border:1px solid #569cd9!important;
+  border-radius:7px!important;font:400 16px/1.2 Nunito,Arial,sans-serif!important;
+  -webkit-text-fill-color:#f6f8ff!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsPanel .vct-grid .vct-tool strong{
+  color:#f6f8ff!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsPanel .vct-grid .vct-tool:hover,
+html:root body[data-refrain-title="The Refrain"] #vnvEcosystemUtilityDock > :is(a,button):hover,
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsToolbar #vnvClassToolsToggle:hover{
+  background:#1b4d86!important;color:#fff!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsPanel .vct-pop{
+  background:#0a254b!important;color:#f6f8ff!important;
+  border:1px solid #65aef0!important;
+}
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsPanel .vct-pop :is(h2,p){color:#f6f8ff!important}
+html:root body[data-refrain-title="The Refrain"] #vnvClassToolsPanel .vct-links a{
+  background:#103260!important;color:#f6f8ff!important;border-color:#65aef0!important;
+}
+html:root body[data-refrain-title="The Refrain"] :is(#vnvClassToolsToolbar,#vnvEcosystemUtilityDock,#vnvEcosystemDockToggle,#vnvHeaderAutoPopulate,#vnvHeaderMenu) :is(a,button,select):focus-visible{
+  outline:3px solid #bde6ff!important;outline-offset:2px!important;
+}
+/* Ticker authority remains the original two VNV engines. Color only, do not alter
+   their height, position, visibility, animation, speed or stacking. */
+html:root body[data-refrain-title="The Refrain"] :is(#vnv333NetworkTicker,#vnvTickerAutoPopulate){
+  background-color:#061a3b!important;
+  color:#f6f8ff!important;
+  border-color:#3769a5!important;
+}
+@media print{
+  html:root body[data-refrain-title="The Refrain"] :is(#vnvHeaderMenu,#vnvClassToolsToolbar,#vnvEcosystemUtilityDock,#vnvEcosystemDockToggle){display:none!important}
+}
