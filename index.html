@@ -37,6 +37,7 @@ body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-menu-b
 @media(prefers-reduced-motion:reduce){.room summary{transition:none}}
 
 /* RF-2DOOR01: two primary entrances and one searchable, accessible legacy catalog. */
+body[data-refrain-title="The Refrain"] .rf-core-features[hidden]{display:none!important}
 .rf-hero #refrain-two-doors{max-width:640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .rf-hero #refrain-two-doors a{display:flex;min-height:58px;align-items:center;justify-content:center;flex:none!important;width:100%;padding:12px 15px;background:#FFFEFA!important;color:#292827!important;border:1px solid #D8B66B!important;border-radius:7px!important;font-size:18px!important;text-decoration:none}
 .rf-hero #refrain-two-doors a:hover,.rf-hero #refrain-two-doors a:focus-visible{background:#e9d9b4!important;color:#292827!important}
@@ -61,7 +62,7 @@ body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-menu-b
 <a class="rf-skip" href="#main">Skip to music</a>
 <main id="main">
 <section class="rf-hero"><div class="rf-eyebrow">Verve N Veda · Music House</div><h1>The Refrain</h1><p>Your home for music, creativity and discovery.</p><nav class="rf-core-actions" id="refrain-two-doors" aria-label="Choose a music experience"><a href="#a-la-carte">À La Carte · Music Apps</a><a href="https://artist1970.github.io/Ditty.github.io/">Ditty · Music Studio</a></nav></section>
-<section class="rf-core-about"><h2>About</h2><p>The Refrain is your music house. Choose À La Carte to find a specialized app, or enter Ditty for the developing all-in-one studio. Free to create and learn; no mandatory account.</p></section><section class="rf-core-features"><h2>Workspace Features</h2><div class="rf-core-grid"></div></section><dialog class="rf-core-dialog"><h2></h2><p></p><a href="#">Open tool</a> <button type="button">Close</button></dialog><section class="rf-section rf-shell" aria-labelledby="rooms-title">
+<section class="rf-core-about"><h2>About</h2><p>The Refrain is your music house. Choose À La Carte to find a specialized app, or enter Ditty for the developing all-in-one studio. Free to create and learn; no mandatory account.</p></section><section class="rf-core-features" hidden aria-hidden="true"><h2>Workspace Features</h2><div class="rf-core-grid"></div></section><dialog class="rf-core-dialog"><h2></h2><p></p><a href="#">Open tool</a> <button type="button">Close</button></dialog><section class="rf-section rf-shell" aria-labelledby="rooms-title">
 <details class="rf-catalog" id="a-la-carte">
 <summary><span class="rf-catalog-title">À La Carte · Browse Music Apps</span><span class="rf-catalog-summary">Search individual studios, learning resources and creative tools</span></summary>
 <div class="rf-catalog-body"><div class="rf-intro"><div class="rf-eyebrow" style="color:#755928">THE MUSIC LIBRARY</div><h2 id="rooms-title">Choose your music tool</h2><p>Browse our existing music applications without leaving The Refrain as your home. These independent tools remain available while Ditty is consolidated.</p></div>
