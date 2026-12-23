@@ -1,0 +1,58 @@
+/* RF-WORKSPACE-LIGHT02. Presentation-only VNV creative-workspace palette.
+   The official The Refrain homepage is excluded by its data-refrain-title. */
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]),body[data-refrain-workspace="light"]{
+  --ws-ground:#FBF9F4;--ws-cream:#FFFEFA;--ws-ink:#080B0F;--ws-charcoal:#252B2B;--ws-line:#B7ADA0;
+  background:#FBF9F4!important;color:#080B0F!important;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) .rf-core-crumb{
+  background:#F6F4EE!important;color:#252B2B!important;border-bottom:1px solid #B7ADA0!important;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) .rf-core-hero{
+  background:#252B2B!important;color:#FFFEFA!important;border:1px solid #59625E!important;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) .rf-core-hero :is(h1,h2,p){color:#FFFEFA!important}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) .rf-core-hero .rf-core-eyebrow{color:#E7D7B6!important}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) .rf-core-actions a{
+  background:#FFFEFA!important;color:#252B2B!important;border:1px solid #D6C7A9!important;border-radius:7px!important;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) :is(.rf-core-about,.rf-core-features){
+  background:#FFFEFA!important;color:#080B0F!important;border-color:#B7ADA0!important;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) :is(.rf-core-about,.rf-core-features) :is(h2,p){color:#080B0F!important}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) .rf-core-grid button{
+  background:#252B2B!important;color:#FFFEFA!important;border-color:#59625E!important;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) .rf-core-dialog{
+  background:#FFFEFA!important;color:#080B0F!important;border-color:#B7ADA0!important;
+}
+/* Common workstation cards. Dedicated instrument notes/keyboard keys/canvas retain
+   their intentionally distinct educational & audio-specific colors. */
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) main :is(.panel,.mc-panel,.amh-card,.card,section.panel){
+  background:#FFFEFA!important;color:#080B0F!important;border-color:#B7ADA0!important;border-radius:7px!important;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) main :is(.panel,.mc-panel,.amh-card,.card) :is(h2,h3,p){color:#080B0F}
+body[data-refrain-title="Recording Booth"] main>section,
+body[data-refrain-title="Vocal Transcription Studio"] main>section,
+body[data-refrain-title="My Song Project"] main>section,
+body[data-refrain-title="My Music Cloud"] main>section,
+body[data-refrain-title="The Staff"] main>section{
+  background:#FFFEFA!important;color:#080B0F!important;border:1px solid #B7ADA0!important;border-radius:7px!important;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),select,textarea){
+  background:#FFFFFF;color:#080B0F;border-color:#87918D;border-radius:7px;
+}
+body[data-refrain-title="Recording Booth"] main button,
+body[data-refrain-title="Vocal Transcription Studio"] main button,
+body[data-refrain-title="My Song Project"] main button,
+body[data-refrain-title="My Music Cloud"] main button{
+  background:#252B2B!important;color:#FFFEFA!important;border:1px solid #59625E!important;border-radius:7px!important;font-size:16px;
+}
+body[data-refrain-core="1"]:not([data-refrain-title="The Refrain"]) :is(button,input,select,textarea,a,summary):focus-visible{
+  outline:3px solid #886523!important;outline-offset:3px!important;
+}
+/* Standalone Studio Highway has no data-refrain-core marker. */
+body[data-refrain-workspace="light"]{--paper:#FBF9F4;--cream:#FFFEFA;--charcoal:#252B2B;--ink:#080B0F}
+body[data-refrain-workspace="light"] :is(header,footer){background:#252B2B!important;color:#FFFEFA!important}
+body[data-refrain-workspace="light"] :is(.framebox,.panel,main>section){
+  background:#FFFEFA!important;color:#080B0F!important;border-color:#B7ADA0!important;
+}
