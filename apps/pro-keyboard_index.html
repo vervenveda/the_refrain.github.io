@@ -1866,7 +1866,7 @@ function staffScoreToNotes(data,instrument){
 }
 
 function vocalScoreToNotes(data,instrument){
-  if(!data||data.suite!=="RefrainVocalMelody"||data.version!==1||!Array.isArray(data.notes)||!data.notes.length||data.notes.length>3000)throw Error("Invalid timed vocal melody.");
+  if(!data||data.suite!=="RefrainVocalMelody"||data.version!==1||!Array.isArray(data.notes)||!data.notes.length||data.notes.length>9000)throw Error("Invalid timed vocal melody.");
   const names=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
   const notes=data.notes.map(n=>{
     if(!n||!Number.isFinite(n.start)||n.start<0||n.start>1800||!Number.isFinite(n.duration)||n.duration<.01||n.start+n.duration>1800.01||!Number.isInteger(n.midi)||n.midi<21||n.midi>108)throw Error("Invalid vocal note timing or pitch.");
