@@ -20,10 +20,11 @@ html:root body[data-refrain-title="The Refrain"] .rf-hero .rf-eyebrow{
   font-size:clamp(24px,3vw,33px)!important;
   line-height:1.3!important;
   color:#a9dcff!important;
+  margin-bottom:5px!important;
 }
 html:root body[data-refrain-title="The Refrain"] .rf-hero h1{
   margin:0 auto!important;
-  font:400 clamp(42px,7vw,66px)/1.15 Cinzel,Georgia,serif!important;
+  font:400 clamp(52px,7vw,76px)/1.15 Cinzel,Georgia,serif!important;
   color:#f6f8ff!important;
   max-width:100%;
   overflow-wrap:break-word;
