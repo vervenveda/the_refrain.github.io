@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const pages=["ARSHIF_Music_Hall_Resources_Updated_index.html","audio-editing-desk.html","composer_studio_index.html","music-cloud.html","pro-keyboard_index.html","recording-booth.html","song-project.html","studio-highway.html","the-staff_index.html","vocal-transcription.html"];
+for(const name of pages){
+ const s=read("apps/"+name),head=s.slice(0,s.indexOf("</head>"));
+ assert.equal((head.match(/src="\.\.\/assets\/refrain-workspace-appearance\.js"/g)||[]).length,1,name);
+ assert.equal((head.match(/href="\.\.\/assets\/refrain-workspace-cosmic\.css"/g)||[]).length,1,name);
+ assert.match(head,/href="\.\.\/assets\/refrain-workspace-cosmic\.css" media="not all"/);
+ const light=name==="audio-editing-desk.html"?"audio-desk-vnv-cream.css":"refrain-workspace-light.css";
+ assert.ok(head.indexOf(light)<head.indexOf("refrain-workspace-cosmic.css"),name);
+ assert.ok(head.indexOf("refrain-workspace-cosmic.css")<head.indexOf("refrain-workspace-appearance.js"),name);
+}
+assert.ok(!read("index.html").includes("refrain-workspace-appearance.js"),"Official Refrain dark landing cannot gain a toggle");
+const js=read("assets/refrain-workspace-appearance.js");
+assert.match(js,/light\.disabled=mode==="dark"/);
+assert.match(js,/dark\.media=mode==="dark"\?"all":"not all"/);
+assert.match(js,/aria-pressed/);
+assert.match(js,/button\.addEventListener\("click"/);
+assert.match(js,/localStorage\.setItem\(KEY,mode\)/);
+assert.match(js,/window\.addEventListener\("storage"/);
+assert.doesNotThrow(()=>new Function(js));
+const css=read("assets/refrain-workspace-cosmic.css");
+assert.match(css,/html\[data-music-appearance="dark"\]/);
+for(const x of ["#041027","#0C2246","#103260","#F6F8FF","#65AEF0"])assert.ok(css.includes(x),"Missing existing cosmic palette "+x);
+assert.match(css,/min-height:44px/);
+assert.match(css,/focus-visible/);
+assert.ok(!css.includes("@import")&&!css.includes("url("),"No new external images or fonts");
+const editor=read("apps/audio-editing-desk.html");
+assert.ok(editor.includes("MAX=1800,MAX_IMPORT_BYTES=128*1024*1024"),"Keep longer audio limits");
+assert.ok(editor.includes('id="wave"')&&editor.includes('Download original'),"Keep editor and original safety controls");
+console.log("PASS 10 Refrain workspaces have reversible toggle; landing remains unchanged");
