@@ -1,0 +1,204 @@
+/* RF-2DOOR02 — The Refrain: cosmic blue landing skin.
+   Presentation-only overrides on the Music House index.html.
+   Canonical VNV header, translator, toolbars and app engines are not replaced.
+   Keep all text legible; stars are subtle CSS gradients, not remote media. */
+body[data-refrain-title="The Refrain"] {
+  --rf-space:#041027;
+  --rf-space-deep:#030b1d;
+  --rf-navy:#091c3a;
+  --rf-card:#0c2246;
+  --rf-card-deep:#091b38;
+  --rf-stroke:#4b8fd2;
+  --rf-accent:#81caff;
+  --rf-white:#f6f8ff;
+  --rf-muted:#d6e6fa;
+  --rf-glow:rgba(63,157,255,.18);
+  --cream:var(--rf-white);
+  --paper:var(--rf-space);
+  --charcoal:var(--rf-card-deep);
+  --ink:var(--rf-white);
+  --line:var(--rf-stroke);
+  background-color:var(--rf-space-deep);
+  background-image:
+    radial-gradient(circle at 76% 12%,rgba(36,106,209,.26),transparent 30%),
+    radial-gradient(circle at 10% 52%,rgba(19,70,161,.22),transparent 36%),
+    radial-gradient(circle at 89% 87%,rgba(17,83,171,.20),transparent 33%),
+    radial-gradient(circle at 19% 16%,rgba(160,212,255,.65) 0 1px,transparent 1.5px),
+    radial-gradient(circle at 74% 35%,rgba(160,212,255,.5) 0 1px,transparent 1.5px),
+    linear-gradient(145deg,#030b1d 5%,#071738 46%,#031029 100%);
+  background-size:auto,auto,auto,231px 269px,313px 341px,auto;
+  color:var(--rf-white);
+  min-height:100vh;
+}
+body[data-refrain-title="The Refrain"] :is(a,button,summary,input):focus-visible{
+  outline:3px solid #a6dcff!important;outline-offset:3px;
+}
+body[data-refrain-title="The Refrain"] .rf-core-crumb{
+  color:var(--rf-muted);background:rgba(4,14,32,.92);text-align:center;
+  border-bottom:1px solid rgba(117,183,255,.30);font-size:16px;
+}
+body[data-refrain-title="The Refrain"] .rf-skip{background:#f6f8ff;color:#071735;z-index:10000}
+body[data-refrain-title="The Refrain"] .rf-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 74% 40%,rgba(25,108,211,.38),transparent 38%),
+    linear-gradient(115deg,#04112e 0%,#092657 56%,#041533 100%);
+  color:var(--rf-white);border:1px solid rgba(120,190,255,.5);
+  box-shadow:inset 0 1px 0 rgba(203,234,255,.19),0 12px 40px rgba(0,0,0,.22);
+  border-radius:7px;padding:42px 20px 46px;
+}
+body[data-refrain-title="The Refrain"] .rf-hero::before{
+  content:"";position:absolute;width:94%;height:65%;left:auto;right:-27%;
+  top:auto;bottom:-43%;border-radius:50%;opacity:1;pointer-events:none;
+  background:radial-gradient(ellipse at 48% 0%,rgba(136,212,255,.65) 0%,rgba(20,97,192,.4) 5%,rgba(5,40,98,.26) 16%,transparent 63%);
+  border-top:2px solid rgba(116,201,255,.7);
+  box-shadow:0 -15px 42px rgba(52,143,255,.25);
+  transform:rotate(-12deg);z-index:-1;
+}
+body[data-refrain-title="The Refrain"] .rf-hero::after{
+  content:"";position:absolute;inset:0;opacity:.60;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 16% 27%,#b0dfff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 39% 67%,#b0dfff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 79% 23%,#b0dfff 0 1px,transparent 1.5px),
+    radial-gradient(circle at 88% 60%,#b0dfff 0 1px,transparent 1.5px);
+  background-size:197px 203px,277px 307px,331px 241px,379px 353px;
+  z-index:-1;
+}
+body[data-refrain-title="The Refrain"] .rf-hero .rf-eyebrow{
+  color:#a9dbff;font:400 clamp(24px,3vw,33px)/1.25 Cinzel,Georgia,serif;
+  letter-spacing:.035em;text-transform:none;
+}
+body[data-refrain-title="The Refrain"] .rf-hero h1{
+  color:var(--rf-white);font:400 clamp(42px,6vw,66px)/1.12 Cinzel,Georgia,serif;
+  text-shadow:0 3px 16px rgba(0,0,0,.4);
+}
+body[data-refrain-title="The Refrain"] .rf-hero p{
+  color:var(--rf-white);font-size:24px;line-height:1.45;
+  text-shadow:0 2px 8px rgba(0,0,0,.35);max-width:900px;
+}
+body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors{
+  max-width:690px;gap:16px;margin:24px auto 0;
+}
+body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors a{
+  background:linear-gradient(180deg,#12468c,#0a2c67)!important;
+  color:var(--rf-white)!important;
+  border:1px solid #76c2ff!important;
+  box-shadow:inset 0 1px 0 rgba(211,240,255,.19),0 5px 20px rgba(0,67,177,.25);
+  min-height:60px;font-size:20px!important;line-height:1.35;
+  letter-spacing:.012em;border-radius:7px!important;
+}
+body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors a:nth-child(2){
+  background:linear-gradient(180deg,#102e63,#081b40)!important;
+}
+body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors a:hover{
+  background:linear-gradient(180deg,#1c5daf,#133e81)!important;color:#fff!important;
+  border-color:#c0e6ff!important;box-shadow:0 0 0 2px rgba(80,170,255,.22),0 6px 24px rgba(28,114,223,.3);
+}
+body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors a:focus-visible{
+  background:#164b97!important;color:#fff!important;
+}
+body[data-refrain-title="The Refrain"] .rf-core-about{
+  max-width:1100px;margin:18px auto 0;padding:22px 26px;
+  border:1px solid rgba(105,173,246,.46);border-radius:7px;
+  background:linear-gradient(125deg,rgba(10,30,65,.96),rgba(6,22,53,.96));
+  box-shadow:0 8px 28px rgba(0,0,0,.16);color:var(--rf-white);
+}
+body[data-refrain-title="The Refrain"] .rf-core-about :is(h2,p){color:var(--rf-white)}
+body[data-refrain-title="The Refrain"] .rf-core-features[hidden]{display:none!important}
+body[data-refrain-title="The Refrain"] .rf-intro :is(h2,p),
+body[data-refrain-title="The Refrain"] .rf-intro .rf-eyebrow{
+  color:var(--rf-white)!important;
+}
+body[data-refrain-title="The Refrain"] .rf-catalog{
+  background:var(--rf-card-deep);border:1px solid #599cd7;
+  box-shadow:0 8px 32px rgba(0,0,0,.25),inset 0 1px 0 rgba(150,210,255,.14);
+}
+body[data-refrain-title="The Refrain"] .rf-catalog>summary{
+  background:linear-gradient(110deg,#102d59,#071a39);
+  color:var(--rf-white);border-bottom:1px solid rgba(98,175,255,.34);
+}
+body[data-refrain-title="The Refrain"] .rf-catalog>summary:hover{
+  background:linear-gradient(110deg,#164479,#0b2651);
+}
+body[data-refrain-title="The Refrain"] :is(.rf-catalog-title,.rf-catalog-summary){color:var(--rf-white)}
+body[data-refrain-title="The Refrain"] .rf-catalog>summary::after{color:#9dd8ff}
+body[data-refrain-title="The Refrain"] .rf-catalog-body{
+  background:linear-gradient(140deg,#081c3a,#061630);color:var(--rf-white);
+}
+body[data-refrain-title="The Refrain"] .rf-catalog-search label,
+body[data-refrain-title="The Refrain"] :is(.rf-catalog-count,.rf-catalog-empty){color:var(--rf-white)}
+body[data-refrain-title="The Refrain"] .rf-catalog-controls input{
+  background:#0c254d;border:1px solid #74bafa;color:var(--rf-white);
+  font-size:16px;border-radius:7px;min-height:48px;
+}
+body[data-refrain-title="The Refrain"] .rf-catalog-controls input::placeholder{color:#d1dfef;opacity:1}
+body[data-refrain-title="The Refrain"] .rf-catalog-controls button,
+body[data-refrain-title="The Refrain"] .launch,
+body[data-refrain-title="The Refrain"] .pin{
+  background:#123464;color:var(--rf-white);border:1px solid #6db3f4;
+  border-radius:7px;min-height:46px;font-size:16px;
+}
+body[data-refrain-title="The Refrain"] :is(.rf-catalog-controls button,.launch,.pin):hover{
+  background:#1a4b85;color:#fff;border-color:#a9dfff;
+}
+body[data-refrain-title="The Refrain"] :is(.room,.rf-pending,.rf-panel,.rf-links a){
+  background:linear-gradient(135deg,#0e2a55,#071932);
+  border:1px solid #467fb4;border-radius:7px;color:var(--rf-white);
+  box-shadow:inset 0 1px 0 rgba(193,229,255,.10);
+}
+body[data-refrain-title="The Refrain"] .room summary{
+  background:linear-gradient(120deg,#0e2b59,#091e41);color:var(--rf-white);
+  border-radius:7px;min-height:77px;
+}
+body[data-refrain-title="The Refrain"] .room summary:hover,
+body[data-refrain-title="The Refrain"] .rf-pending summary:hover{
+  background:#174071;color:var(--rf-white);
+}
+body[data-refrain-title="The Refrain"] :is(.room-kind,.room-number,.room-symbol,.room .chevron){
+  color:#a8dcff;
+}
+body[data-refrain-title="The Refrain"] .room-body{
+  background:#091d3d;color:var(--rf-white);border-top:1px solid rgba(118,190,255,.45);
+}
+body[data-refrain-title="The Refrain"] :is(.room-body p,.room-body .features){
+  color:var(--rf-white);font-size:16px;
+}
+body[data-refrain-title="The Refrain"] .room-actions .pin[aria-pressed="true"]{
+  background:#a7dbff;color:#06162d;border-color:#a7dbff;
+}
+body[data-refrain-title="The Refrain"] .rf-group{
+  color:#c3e6ff;font-size:16px;
+}
+body[data-refrain-title="The Refrain"] :is(.rf-panel h2,.rf-panel p,.rf-panel .rf-status,.rf-favorites,.rf-mentor p){
+  color:var(--rf-white);
+}
+body[data-refrain-title="The Refrain"] .rf-mentor{
+  background:linear-gradient(110deg,#0f305d,#071a38);border-color:#598bc1;
+}
+body[data-refrain-title="The Refrain"] .rf-links a{
+  background:linear-gradient(110deg,#0e2a53,#071831);
+  color:var(--rf-white);border-color:#4e8bc8;
+}
+body[data-refrain-title="The Refrain"] .rf-links a:hover,
+body[data-refrain-title="The Refrain"] .rf-favorites a:hover{
+  background:#164275;color:var(--rf-white);
+}
+body[data-refrain-title="The Refrain"] .rf-footer{
+  background:#04102a;color:var(--rf-white);
+  border-top:1px solid rgba(120,190,255,.3);
+}
+body[data-refrain-title="The Refrain"] .rf-footer,
+body[data-refrain-title="The Refrain"] .rf-footer *{
+  color:var(--rf-white)!important;font-size:16px!important;
+}
+body[data-refrain-title="The Refrain"] .rf-pending summary{color:var(--rf-white)}
+body[data-refrain-title="The Refrain"] .rf-pending p{color:var(--rf-white)}
+@media(max-width:600px){
+  body[data-refrain-title="The Refrain"] .rf-hero{padding:32px 14px 36px}
+  body[data-refrain-title="The Refrain"] .rf-hero p{font-size:20px}
+  body[data-refrain-title="The Refrain"] .rf-core-about{margin:14px 12px 0;padding:18px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors a{transition:none!important}
+}
