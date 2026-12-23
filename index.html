@@ -37,9 +37,9 @@ body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-menu-b
 @media(prefers-reduced-motion:reduce){.room summary{transition:none}}
 
 /* RF-2DOOR01: two primary entrances and one searchable, accessible legacy catalog. */
-.rf-hero .rf-two-doors{max-width:640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.rf-hero .rf-two-doors a{display:flex;min-height:58px;align-items:center;justify-content:center;flex:none!important;width:100%;padding:12px 15px;background:#FFFEFA!important;color:#292827!important;border:1px solid #D8B66B!important;border-radius:7px!important;font-size:18px!important;text-decoration:none}
-.rf-hero .rf-two-doors a:hover,.rf-hero .rf-two-doors a:focus-visible{background:#e9d9b4!important;color:#292827!important}
+.rf-hero #refrain-two-doors{max-width:640px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rf-hero #refrain-two-doors a{display:flex;min-height:58px;align-items:center;justify-content:center;flex:none!important;width:100%;padding:12px 15px;background:#FFFEFA!important;color:#292827!important;border:1px solid #D8B66B!important;border-radius:7px!important;font-size:18px!important;text-decoration:none}
+.rf-hero #refrain-two-doors a:hover,.rf-hero #refrain-two-doors a:focus-visible{background:#e9d9b4!important;color:#292827!important}
 .rf-catalog{border:1px solid #998971;border-radius:7px;background:#fffaf0;overflow:hidden;margin:0 auto 18px}
 .rf-catalog>summary{display:grid;gap:6px;min-height:84px;padding:18px 24px;text-align:center;background:#292827;color:#FFFEFA;list-style:none;cursor:pointer}
 .rf-catalog>summary::-webkit-details-marker{display:none}
@@ -55,12 +55,12 @@ body[data-refrain-title="The Refrain"] #vnvHeaderAutoPopulate .vnv-header-menu-b
 .rf-catalog-controls input{min-width:0;flex:1;border:1px solid #998971;border-radius:7px;padding:12px 14px;font:400 16px/1.5 Nunito,Arial,sans-serif;background:#FFFEFA;color:#292827}
 .rf-catalog-controls button{border-radius:7px;background:#292827;color:#FFFEFA;border:1px solid #998971;padding:9px 20px;font-size:16px}
 .rf-catalog-count,.rf-catalog-empty{text-align:center;font-size:16px;color:#292827;margin:10px 0}
-@media(max-width:600px){.rf-hero .rf-two-doors{grid-template-columns:1fr;max-width:400px}.rf-catalog-body{padding:12px}.rf-catalog>summary{padding:16px 12px}.rf-catalog-controls{flex-wrap:wrap}.rf-catalog-controls button{flex:0 0 auto}}
+@media(max-width:600px){.rf-hero #refrain-two-doors{grid-template-columns:1fr;max-width:400px}.rf-catalog-body{padding:12px}.rf-catalog>summary{padding:16px 12px}.rf-catalog-controls{flex-wrap:wrap}.rf-catalog-controls button{flex:0 0 auto}}
 </style>
 </head><body id="top" data-refrain-core="1" data-refrain-root="./" data-refrain-title="The Refrain"><nav class="rf-core-crumb" aria-label="Breadcrumb"><a href="https://vervenveda.com/">Verve N Veda</a> / The Refrain</nav>
 <a class="rf-skip" href="#main">Skip to music</a>
 <main id="main">
-<section class="rf-hero"><div class="rf-eyebrow">Verve N Veda · Music House</div><h1>The Refrain</h1><p>Your home for music, creativity and discovery.</p><nav class="rf-core-actions rf-two-doors" aria-label="Choose a music experience"><a href="#a-la-carte">À La Carte · Music Apps</a><a href="https://artist1970.github.io/Ditty.github.io/">Ditty · Complete Studio</a></nav></section>
+<section class="rf-hero"><div class="rf-eyebrow">Verve N Veda · Music House</div><h1>The Refrain</h1><p>Your home for music, creativity and discovery.</p><nav class="rf-core-actions" id="refrain-two-doors" aria-label="Choose a music experience"><a href="#a-la-carte">À La Carte · Music Apps</a><a href="https://artist1970.github.io/Ditty.github.io/">Ditty · Music Studio</a></nav></section>
 <section class="rf-core-about"><h2>About</h2><p>The Refrain is your music house. Choose À La Carte to find a specialized app, or enter Ditty for the developing all-in-one studio. Free to create and learn; no mandatory account.</p></section><section class="rf-core-features"><h2>Workspace Features</h2><div class="rf-core-grid"></div></section><dialog class="rf-core-dialog"><h2></h2><p></p><a href="#">Open tool</a> <button type="button">Close</button></dialog><section class="rf-section rf-shell" aria-labelledby="rooms-title">
 <details class="rf-catalog" id="a-la-carte">
 <summary><span class="rf-catalog-title">À La Carte · Browse Music Apps</span><span class="rf-catalog-summary">Search individual studios, learning resources and creative tools</span></summary>
