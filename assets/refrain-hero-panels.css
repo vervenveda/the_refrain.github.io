@@ -1,0 +1,157 @@
+/* RF-HERO04 · landing-page-only visual refinement.
+ * Full first-screen hero beneath canonical VNV tickers/header/breadcrumbs.
+ * All existing paths, functionality, support destinations and component engines stay intact.
+ * No forced zoom, JavaScript viewport measurement, third-party backgrounds or duplicate UI.
+ */
+html:root body[data-refrain-title="The Refrain"] .rf-hero{
+  min-height:calc(100svh - var(--vnv-header-top, 66px) - var(--vnv-header-height, 43px) - 44px);
+  min-height:max(520px, calc(100svh - var(--vnv-header-top, 66px) - var(--vnv-header-height, 43px) - 44px));
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px, 2.3vh, 22px);
+  padding:clamp(40px,6vh,84px) 24px;
+  box-sizing:border-box;
+  width:100%;
+  border-radius:7px;
+}
+html:root body[data-refrain-title="The Refrain"] .rf-hero .rf-eyebrow{
+  font-size:clamp(24px,3vw,33px)!important;
+  line-height:1.3!important;
+  color:#a9dcff!important;
+}
+html:root body[data-refrain-title="The Refrain"] .rf-hero h1{
+  margin:0 auto!important;
+  font:400 clamp(42px,7vw,66px)/1.15 Cinzel,Georgia,serif!important;
+  color:#f6f8ff!important;
+  max-width:100%;
+  overflow-wrap:break-word;
+}
+html:root body[data-refrain-title="The Refrain"] .rf-hero p{
+  margin:0 auto!important;
+  max-width:740px;
+  font:400 clamp(20px,2.7vw,24px)/1.5 Nunito,Arial,sans-serif!important;
+  color:#f6f8ff!important;
+}
+html:root body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors{
+  width:min(100%,690px);
+  margin:clamp(12px,3vh,32px) auto 0!important;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,2vw,20px)!important;
+}
+html:root body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors a{
+  min-height:60px!important;
+  padding:14px 20px!important;
+  border-radius:7px!important;
+  font:400 clamp(18px,2vw,20px)/1.3 Nunito,Arial,sans-serif!important;
+}
+@media(max-width:600px){
+  html:root body[data-refrain-title="The Refrain"] .rf-hero{
+    min-height:max(440px,calc(100svh - var(--vnv-header-top,66px) - var(--vnv-header-height,43px) - 40px));
+    padding:34px 16px;
+    gap:12px;
+  }
+  html:root body[data-refrain-title="The Refrain"] .rf-hero #refrain-two-doors{
+    grid-template-columns:1fr;
+    max-width:380px;
+    margin-top:16px!important;
+  }
+}
+@media(max-height:580px) and (min-width:601px){
+  html:root body[data-refrain-title="The Refrain"] .rf-hero{
+    min-height:max(360px,calc(100svh - var(--vnv-header-top,66px) - var(--vnv-header-height,43px) - 44px));
+    padding:24px 16px;gap:8px;
+  }
+}
+
+/* Shared Refrain CSS owns the cream About block.
+ * Keep original markup/semantic heading but give it the same midnight-blue identity. */
+html:root body[data-refrain-title="The Refrain"] section.rf-core-about{
+  background:linear-gradient(135deg,#0d2b57,#071a37)!important;
+  background-color:#091f44!important;
+  color:#f6f8ff!important;
+  border:1px solid #5b9cda!important;
+  border-radius:7px!important;
+  box-shadow:inset 0 1px 0 rgba(192,229,255,.13),0 8px 24px rgba(0,0,0,.25);
+  padding:24px 28px!important;
+  max-width:1100px!important;
+  margin:24px auto!important;
+}
+html:root body[data-refrain-title="The Refrain"] section.rf-core-about :is(h2,p){
+  color:#f6f8ff!important;
+  -webkit-text-fill-color:#f6f8ff!important;
+  font-weight:400!important;
+}
+html:root body[data-refrain-title="The Refrain"] section.rf-core-about p{
+  font:400 18px/1.7 Nunito,Arial,sans-serif!important;
+  max-width:75ch;
+  margin:12px auto!important;
+}
+
+/* My Refrain and Meet Moirai use .rf-panel, including earlier cream state.
+ * Do not change the pinning feature or mentors' destinations. */
+html:root body[data-refrain-title="The Refrain"] section#favorites .rf-panel,
+html:root body[data-refrain-title="The Refrain"] section#moirai .rf-panel{
+  background:linear-gradient(135deg,#0d2b57,#071a37)!important;
+  background-color:#091f44!important;
+  color:#f6f8ff!important;
+  border:1px solid #5b9cda!important;
+  border-radius:7px!important;
+  box-shadow:inset 0 1px 0 rgba(192,229,255,.13),0 8px 24px rgba(0,0,0,.25)!important;
+}
+html:root body[data-refrain-title="The Refrain"] section#favorites .rf-panel :is(h2,p,#favGrid,#favStatus),
+html:root body[data-refrain-title="The Refrain"] section#moirai .rf-panel :is(h2,p,.rf-eyebrow){
+  color:#f6f8ff!important;
+  -webkit-text-fill-color:#f6f8ff!important;
+}
+html:root body[data-refrain-title="The Refrain"] section#favorites .rf-panel p,
+html:root body[data-refrain-title="The Refrain"] section#moirai .rf-panel p{
+  font:400 18px/1.7 Nunito,Arial,sans-serif!important;
+}
+html:root body[data-refrain-title="The Refrain"] section#moirai .rf-panel .launch,
+html:root body[data-refrain-title="The Refrain"] section#favorites .rf-panel a{
+  background:#103260!important;
+  color:#f6f8ff!important;
+  -webkit-text-fill-color:#f6f8ff!important;
+  border:1px solid #65aef0!important;
+  border-radius:7px!important;
+  font-size:16px!important;
+}
+html:root body[data-refrain-title="The Refrain"] section#moirai .rf-panel .launch:hover,
+html:root body[data-refrain-title="The Refrain"] section#favorites .rf-panel a:hover{
+  background:#1b4d86!important;
+}
+
+/* The official support card is injected later by VNV, and has a deliberately
+ * high-specificity cream default. Override ONLY its appearance on this page.
+ * Do not alter amounts, payments, disclaimers, accounts or URLs. */
+html:root:root body[data-refrain-title="The Refrain"] section#vnv-global-support{
+  background:#091f44!important;
+  background-image:linear-gradient(135deg,#0d2b57,#071a37)!important;
+  border:1px solid #5b9cda!important;
+  border-radius:7px!important;
+  color:#f6f8ff!important;
+  -webkit-text-fill-color:#f6f8ff!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.25)!important;
+}
+html:root:root body[data-refrain-title="The Refrain"] section#vnv-global-support :is(h2,p,small,.vnv-support-kicker,.vnv-support-gratitude){
+  color:#f6f8ff!important;
+  -webkit-text-fill-color:#f6f8ff!important;
+  text-shadow:none!important;
+}
+html:root:root body[data-refrain-title="The Refrain"] section#vnv-global-support a.vnv-support-button{
+  background:#103260!important;
+  background-image:none!important;
+  color:#f6f8ff!important;
+  -webkit-text-fill-color:#f6f8ff!important;
+  border:1px solid #65aef0!important;
+  border-radius:7px!important;
+}
+html:root:root body[data-refrain-title="The Refrain"] section#vnv-global-support a.vnv-support-button:hover{
+  background:#1b4d86!important;
+}
+html:root:root body[data-refrain-title="The Refrain"] section#vnv-global-support a.vnv-support-button:focus-visible{
+  outline:3px solid #bde6ff!important;
+  outline-offset:3px!important;
+}
